@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Model files
+*.pkl
+
+# CatBoost logs
+catboost_info/
+
+# Large datasets (optional)
+Metro_House_Rent.csv
+Metro_House_Rent_Cleaned.csv

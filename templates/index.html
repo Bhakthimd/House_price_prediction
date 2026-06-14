@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Rent Prediction</title>
+
+    <!-- Flask static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>🏠 House Rent Prediction</h2>
+
+    <!-- RMSE display -->
+    <p id="rmse">Loading model accuracy...</p>
+
+    <!-- City Dropdown (POPULATED FROM BACKEND) -->
+    <label for="city">City</label>
+    <select id="city" required onchange="updateAreas()">
+        <option value="">Loading cities...</option>
+    </select>
+
+    <!-- Area Dropdown (FILTERED BY CITY) -->
+    <label for="area">Area</label>
+    <select id="area" required disabled>
+        <option value="">Select Area</option>
+    </select>
+
+    <!-- Numeric inputs -->
+    <input id="rooms" type="number" placeholder="Number of Rooms" min="1" required>
+    <input id="bathroom" type="number" placeholder="Number of Bathrooms" min="1" required>
+    <input id="parking_spaces" type="number" placeholder="Parking Spaces" min="0" required>
+    <input id="floor" type="number" placeholder="Floor" required>
+
+    <!-- Furniture (CLEAN DATA VALUES) -->
+    <select id="furniture" required>
+    <option value="">Select Furniture</option>
+    <option value="furnished">furnished</option>
+    <option value="Not Furnished">not furnished</option>
+</select>
+
+
+    <!-- Animal allowance (CLEAN DATA VALUES) -->
+  <select id="animal_allowance" required>
+    <option value="">Pets Allowed?</option>
+    <option value="Yes">yes</option>
+    <option value="No">no</option>
+</select>
+
+
+    <!-- Button -->
+    <button onclick="predict()">Predict Rent</button>
+
+    <!-- Result -->
+    <div id="result"></div>
+</div>
+
+<!-- Flask static JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
